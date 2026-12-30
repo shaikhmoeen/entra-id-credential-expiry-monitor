@@ -1,0 +1,26 @@
+[
+  {
+    "ApplicationName": "Finance-ERP",
+    "ApplicationId": "11111111-1111-1111-1111-111111111111",
+    "CredentialType": "Secret",
+    "CredentialName": "ERP-Secret-01",
+    "ExpiryDate": "2027-01-10",
+    "Owner": "finance-team@example.com"
+  },
+  {
+    "ApplicationName": "HR-Portal",
+    "ApplicationId": "22222222-2222-2222-2222-222222222222",
+    "CredentialType": "Certificate",
+    "CredentialName": "HR-Certificate-01",
+    "ExpiryDate": "2027-01-25",
+    "Owner": "hr-team@example.com"
+  },
+  {
+    "ApplicationName": "CRM-Integration",
+    "ApplicationId": "33333333-3333-3333-3333-333333333333",
+    "CredentialType": "Secret",
+    "CredentialName": "CRM-Secret-01",
+    "ExpiryDate": "2027-06-30",
+    "Owner": "crm-team@example.com"
+  }
+]
