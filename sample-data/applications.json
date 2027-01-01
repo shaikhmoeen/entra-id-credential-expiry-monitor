@@ -22,5 +22,21 @@
     "CredentialName": "CRM-Secret-01",
     "ExpiryDate": "2027-06-30",
     "Owner": "crm-team@example.com"
+  },
+  {
+    "ApplicationName": "Test-Missing-Expiry",
+    "ApplicationId": "44444444-4444-4444-4444-444444444444",
+    "CredentialType": "Secret",
+    "CredentialName": "Test-Secret-01",
+    "ExpiryDate": "",
+    "Owner": "test@example.com"
+  },
+  {
+    "ApplicationName": "Test-Invalid-Date",
+    "ApplicationId": "55555555-5555-5555-5555-555555555555",
+    "CredentialType": "Certificate",
+    "CredentialName": "Test-Certificate-01",
+    "ExpiryDate": "INVALID-DATE",
+    "Owner": "test@example.com"
   }
 ]

@@ -1,81 +1,93 @@
-Entra ID Application Credential Expiry Monitor
+# Microsoft Entra ID Credential Expiry Monitor
 
-1. Project Overview
+An enterprise-focused PowerShell automation solution for discovering, monitoring and reporting Microsoft Entra ID application registration and service principal credentials.
 
-An enterprise-focused automation solution designed to monitor Microsoft Entra ID application registrations and service principal credentials.
+The solution identifies expiring client secrets and certificates, calculates credential validity, resolves application ownership where available, and generates structured inventory reports.
 
-The solution identifies expiring client secrets and certificates, calculates remaining validity, and generates actionable reports to help prevent unexpected application authentication failures.
+## 1. Business Problem
 
-2. Business Problem
-
-Organizations often manage hundreds or thousands of application identities across Microsoft Entra ID.
+Organizations manage hundreds or thousands of application identities across Microsoft Entra ID.
 
 Unmonitored credential expiration can result in:
 
-Application authentication failures.
+- Application authentication failures.
+- Business service interruptions.
+- Unexpected production incidents.
+- Security and operational risks.
+- Manual credential tracking and administrative overhead.
 
-Business service interruptions.
+## 2. Project Objectives
 
-Unexpected production incidents.
+- Discover Microsoft Entra ID application registrations.
+- Discover service principals and associated credentials.
+- Identify client secret and certificate expiration dates.
+- Calculate remaining credential validity.
+- Categorize credentials based on expiry thresholds.
+- Identify application owners where available.
+- Generate structured CSV and JSON inventory reports.
+- Establish a foundation for automated owner notifications.
 
-Security and operational risks.
+## 3. Technology Stack
 
-3. Project Objectives
+- Microsoft Entra ID
+- Microsoft Graph API
+- Microsoft Graph PowerShell SDK
+- Windows PowerShell 5.1
+- Git and GitHub
+- Visual Studio Code
 
-Discover application registrations and service principals.
+## 4. Security Principles
 
-Identify client secret and certificate expiration dates.
+- Least-privilege Microsoft Graph permissions.
+- Read-only discovery by default.
+- Secure authentication and credential handling.
+- No hardcoded secrets.
+- Separation of development and production environments.
+- Synthetic data for development and testing.
 
-Categorize credentials based on remaining validity.
+## 5. Credential Expiry Classification
 
-Generate CSV and HTML reports.
+Credentials are classified into the following categories:
 
-Support application-owner identification.
+| Status | Description |
+|---|---|
+| Expired | Credential validity has ended |
+| Critical | Expiring within the critical threshold |
+| High | Approaching expiration |
+| Warning | Requires advance attention |
+| Upcoming | Expiration approaching |
+| Healthy | No immediate expiry concern |
+| Unknown | Missing or invalid expiry information |
 
-Enable future automated email notifications.
+## 6. Implementation Roadmap
 
-4. Technology Stack
+- [x] PowerShell inventory foundation
+- [x] Credential expiry classification
+- [x] Microsoft Graph integration
+- [x] Structured inventory reporting
+- [ ] Automated owner notifications
+- [ ] Email alert integration
+- [ ] Scheduled monitoring
+- [ ] CI/CD validation
+- [ ] Enterprise architecture documentation
 
-Microsoft Entra ID
+## 7. Project Status
 
-Microsoft Graph API
+Active development.
 
-PowerShell 7
+## Microsoft Graph Permissions
 
-Git and GitHub
+The current implementation uses delegated Microsoft Graph permissions:
 
-Visual Studio Code
+| Permission | Purpose |
+|---|---|
+| Application.Read.All | Read application registrations and service principals |
+| User.Read.All | Resolve owner IDs into user profile information |
 
-GitHub Actions
+Authentication is performed interactively using Connect-MgGraph.
 
-5. Security Principles
+The solution is designed for read-only inventory operations.
 
-Least-privilege access.
+The project is being developed and tested using synthetic data and an isolated Microsoft Entra ID environment.
 
-Read-only discovery by default.
-
-Secure credential handling.
-
-No hardcoded secrets.
-
-Separation of development and production environments.
-
-6. Implementation Roadmap
-
-Local development and sample data.
-
-PowerShell monitoring engine.
-
-Microsoft Graph integration.
-
-Reporting and notification automation.
-
-CI/CD validation.
-
-Enterprise architecture documentation.
-
-7. Project Status
-
-Initial development – In Progress.
-
-Note: All initial development and testing use synthetic data. No corporate or production tenant information is included.
+No corporate or production tenant information should be included in this repository.
